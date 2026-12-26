@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --color-forest: #1c241c;
+  --color-forest-mid: #2a3528;
+  --color-bark: #3a322b;
+  --color-cedar: #9a4e32;
+  --color-cedar-deep: #6f3724;
+  --color-cedar-warm: #b45a38;
+  --color-stone: #f4efe6;
+  --color-stone-deep: #e7dfd1;
+  --color-ink: #1f241c;
+  --color-muted: #5b6156;
+  --color-line: #d4ccbe;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background: var(--color-stone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-cedar);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 80;
+    background: var(--color-forest);
+    color: var(--color-stone);
+    padding: 0.75rem 1rem;
+    min-height: 48px;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--color-stone) 94%, white);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .nav-link {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--color-ink);
+    text-decoration: none;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nav-link:hover {
+    color: var(--color-cedar-deep);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.75rem 1.15rem;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+
+  .btn-cedar {
+    background: var(--color-cedar);
+    color: #fffaf6;
+  }
+
+  .btn-cedar:hover {
+    background: var(--color-cedar-deep);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-forest);
+    border-color: var(--color-forest);
+  }
+
+  .btn-ghost:hover {
+    background: var(--color-stone-deep);
+  }
+
+  .btn-light {
+    background: var(--color-stone);
+    color: var(--color-forest);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field label,
+  .choice legend {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+    min-height: 48px;
+    width: 100%;
+    border: 1px solid #b7ae9f;
+    background: #fffdf9;
+    color: var(--color-ink);
+    padding: 0.7rem 0.8rem;
+  }
+
+  .field textarea {
+    min-height: 8.5rem;
+    resize: vertical;
+  }
+
+  .choice {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .choice-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    font-weight: 400;
+  }
+
+  .choice-row input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: var(--color-cedar);
+  }
+
+  .mobile-call {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: 4.75rem;
+    }
+
+    .mobile-call {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem calc(0.7rem + env(safe-area-inset-bottom));
+      background: var(--color-forest);
+    }
+
+    .mobile-call .btn {
+      flex: 1;
+    }
+  }
+}
+
+#work,
+#area,
+#estimate,
+#content {
+  scroll-margin-top: 8.75rem;
+}
+
+@media (min-width: 768px) {
+  #work,
+  #area,
+  #estimate,
+  #content {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+.contact-email {
+  overflow-wrap: anywhere;
+}
